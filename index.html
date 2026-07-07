@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Grom — Design &amp; Development</title>
+<meta name="description" content="Andrew Grom — freelance product designer and developer. UI/UX design, front-end development, and brand identity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #0B0B0C; max-width: 100%; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: #E23B3B; color: #FFFFFF; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    /* ---- Responsive adjustments ---- */
+    #ticker span { font-size: clamp(11px, 3vw, 15px) !important; letter-spacing: clamp(0.15em, 2vw, 0.4em) !important; }
+    #ticker > div > div { gap: clamp(24px, 6vw, 56px) !important; padding-right: clamp(24px, 6vw, 56px) !important; }
+
+    @media (max-width: 700px) {
+      header { padding-top: 14px !important; padding-bottom: 14px !important; row-gap: 12px; }
+      #site-nav { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 460px) {
+      .badge-available { display: none; }
+      .nav-link { letter-spacing: 0.1em !important; }
+    }
+
+    @media (max-width: 560px) {
+      footer { justify-content: center !important; text-align: center; }
+    }
+
+.hv1:hover { color: #FFFFFF; }
+.hv2:hover { color: #FFFFFF; }
+.hv3:hover { color: #FFFFFF; }
+.hv4:hover { color: #FFFFFF; }
+.hv5:hover { background: #FFFFFF; color: #0B0B0C; }
+.hv5::before { content: ''; position: absolute; top: 7px; left: 7px; width: 100%; height: 100%; border: 1px solid rgba(255,255,255,0.3); pointer-events: none; }
+.hv6:hover { color: var(--accent, #E23B3B); }
+.hv7:hover { color: var(--accent, #E23B3B); }
+.hv8:hover { color: var(--accent, #E23B3B); }
+.hv9:hover { background: #FFFFFF; color: #E23B3B; }
+.hv10:hover { color: var(--accent, #E23B3B); text-decoration-color: var(--accent, #E23B3B); }
+.hv11:hover { background: #FFFFFF; color: #0B0B0C; border-color: #FFFFFF; }
+.hv12:hover { background: #FFFFFF; color: #0B0B0C; border-color: #FFFFFF; }
+.hv13:hover { background: #FFFFFF; color: #0B0B0C; border-color: #FFFFFF; }
+.hv14:hover { background: #FFFFFF; color: #0B0B0C; border-color: #FFFFFF; }
+.hv15:hover { color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div id="top" style="--accent: #E23B3B; font-family: 'Archivo', 'Helvetica Neue', Helvetica, sans-serif; background: #0B0B0C; color: #FFFFFF; min-height: 100vh;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="position: sticky; top: 0; z-index: 50; background: #0B0B0C; border-bottom: 1px solid #1D1D1F; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 18px clamp(20px, 4vw, 56px);">
+    <a href="#top" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #FFFFFF;">
+      <span style="width: 44px; height: 44px; background: #FFFFFF; color: #0B0B0C; display: grid; place-items: center; font-weight: 800; font-size: 22px;">G</span>
+      <span style="font-size: clamp(11px, 3vw, 13px); font-weight: 700; letter-spacing: clamp(0.15em, 2.5vw, 0.35em); white-space: nowrap;">ANDREW <span style="color: var(--accent, #E23B3B);">G</span>ROM</span>
+    </a>
+    <nav id="site-nav" style="display: flex; align-items: center; gap: clamp(12px, 2.5vw, 34px); flex-wrap: wrap; justify-content: center;">
+      <a class="hv1 nav-link" href="#work" style="font-size: clamp(9px, 2.2vw, 11px); letter-spacing: clamp(0.12em, 2vw, 0.3em); text-decoration: none; color: #9A9AA0; transition: color .25s;">WORK</a>
+      <a class="hv2 nav-link" href="#services" style="font-size: clamp(9px, 2.2vw, 11px); letter-spacing: clamp(0.12em, 2vw, 0.3em); text-decoration: none; color: #9A9AA0; transition: color .25s;">SERVICES</a>
+      <a class="hv3 nav-link" href="#about" style="font-size: clamp(9px, 2.2vw, 11px); letter-spacing: clamp(0.12em, 2vw, 0.3em); text-decoration: none; color: #9A9AA0; transition: color .25s;">ABOUT</a>
+      <a class="hv4 nav-link" href="#contact" style="font-size: clamp(9px, 2.2vw, 11px); letter-spacing: clamp(0.12em, 2vw, 0.3em); text-decoration: none; color: #9A9AA0; transition: color .25s;">CONTACT</a>
+              <span class="badge-available" style="display: flex; align-items: center; gap: 8px; border: 1px solid #2A2A2C; padding: clamp(6px, 1.5vw, 8px) clamp(10px, 2.5vw, 14px);">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #E23B3B); flex-shrink: 0;"></span>
+          <span style="font-family: 'Space Mono', monospace; font-size: clamp(8px, 2vw, 10px); letter-spacing: clamp(0.1em, 1.5vw, 0.2em); color: #C9C9CC; white-space: nowrap;">OPEN FOR PROJECTS</span>
+        </span>
+          </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section style="display: flex; flex-wrap: wrap; min-height: calc(100vh - 81px); position: relative;">
+
+    <!-- Left column -->
+    <div style="flex: 1 1 400px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 72px); position: relative;">
+
+      <h1 style="margin: 0; font-size: clamp(26px, 6.2vw, 62px); font-weight: 600; letter-spacing: clamp(0.06em, 1.6vw, 0.3em); line-height: 1.3; max-width: 100%;">
+        <span style="display: block; animation: fadeUp .7s .05s both;">DESIGN</span>
+        <span style="display: block; animation: fadeUp .7s .15s both;">DEVELOPMENT</span>
+        <span style="display: block; animation: fadeUp .7s .25s both;"><span style="color: var(--accent, #E23B3B);">BRAND</span> IDENTITY</span>
+      </h1>
+
+      <div style="margin-top: clamp(36px, 5vh, 56px); display: flex; flex-direction: column; align-items: center; animation: fadeUp .7s .4s both;">
+        <div style="width: 44px; height: 2px; background: var(--accent, #E23B3B); margin-bottom: 14px;"></div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.3em; color: #8B8B90;">FUTURE IS COMING...</div>
+      </div>
+
+      <div style="margin-top: clamp(32px, 5vh, 52px); display: flex; align-items: center; justify-content: center; animation: fadeUp .7s .55s both;">
+        <a class="hv5" href="#contact" style="position: relative; display: inline-block; border: 1px solid #FFFFFF; padding: 17px 36px; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.35em; color: #FFFFFF; text-decoration: none; background: transparent; transition: background .25s, color .25s;">FOLLOW ME</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+      <div id="ticker" style="overflow: hidden; border-top: 1px solid #1C1C1E; border-bottom: 1px solid #1C1C1E; padding: 20px 0; background: #0B0B0C;">
+      <div style="display: flex; width: max-content; animation: ticker 32s linear infinite;">
+        <div style="display: flex; align-items: center; gap: 56px; padding-right: 56px;">
+          <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.4em; color: #FFFFFF;">DESIGN</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+          <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.4em; color: #FFFFFF;">FREELANCE</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+          <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.4em; color: #FFFFFF;">DEVELOPMENT</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 14px; letter-spacing: 0.4em; color: #6E6E74;">FUTURE IS COMING...</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 56px; padding-right: 56px;">
+          <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.4em; color: #FFFFFF;">DESIGN</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+          <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.4em; color: #FFFFFF;">FREELANCE</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+          <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.4em; color: #FFFFFF;">DEVELOPMENT</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 14px; letter-spacing: 0.4em; color: #6E6E74;">FUTURE IS COMING...</span>
+          <span style="width: 6px; height: 6px; background: var(--accent, #E23B3B); transform: rotate(45deg);"></span>
+        </div>
+      </div>
+    </div>
+  
+  <!-- ============ SERVICES ============ -->
+  <section id="services" style="background: #F2F3F4; color: #16171A; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 56px);">
+    <div data-reveal="" style="display: flex; align-items: baseline; justify-content: center; gap: 22px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">/ 01</span>
+      <h2 style="margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 600; letter-spacing: 0.25em;">WHAT I DO</h2>
+    </div>
+
+    <div style="margin-top: clamp(36px, 5vw, 60px);">
+      <div data-reveal="" style="border-top: 1px solid #D5D8DA; padding: clamp(26px, 4vw, 40px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B);">01</span>
+        <h3 class="hv6" style="margin: 0; font-size: clamp(20px, 2.4vw, 32px); font-weight: 600; letter-spacing: 0.28em; transition: color .25s;">UI/UX DESIGN</h3>
+        <div>
+          <p style="margin: 0 auto; max-width: 620px; font-size: 15px; line-height: 1.75; color: #565B60;">Interfaces that read instantly and feel inevitable. From research and wireframes to pixel-final screens for web and mobile products.</p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 14px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #7A7F84;">
+            <span>PRODUCT UI</span><span>DESIGN SYSTEMS</span><span>PROTOTYPING</span>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal="" style="border-top: 1px solid #D5D8DA; padding: clamp(26px, 4vw, 40px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B);">02</span>
+        <h3 class="hv7" style="margin: 0; font-size: clamp(20px, 2.4vw, 32px); font-weight: 600; letter-spacing: 0.28em; transition: color .25s;">DEVELOPMENT</h3>
+        <div>
+          <p style="margin: 0 auto; max-width: 620px; font-size: 15px; line-height: 1.75; color: #565B60;">Design-faithful front-ends that load fast and hold up on every screen. Clean code, no bloat — the site you approved is the site you get.</p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 14px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #7A7F84;">
+            <span>FRONT-END</span><span>RESPONSIVE</span><span>PERFORMANCE</span>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal="" style="border-top: 1px solid #D5D8DA; border-bottom: 1px solid #D5D8DA; padding: clamp(26px, 4vw, 40px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B);">03</span>
+        <h3 class="hv8" style="margin: 0; font-size: clamp(20px, 2.4vw, 32px); font-weight: 600; letter-spacing: 0.28em; transition: color .25s;">BRAND IDENTITY</h3>
+        <div>
+          <p style="margin: 0 auto; max-width: 620px; font-size: 15px; line-height: 1.75; color: #565B60;">Logos, type and color systems built to survive beyond the launch deck — consistent from favicon to billboard.</p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 14px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #7A7F84;">
+            <span>LOGO</span><span>GUIDELINES</span><span>ART DIRECTION</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" style="background: #0B0B0C; color: #FFFFFF; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 56px);">
+    <div data-reveal="" style="display: flex; align-items: baseline; justify-content: center; gap: 22px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">/ 02</span>
+      <h2 style="margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 600; letter-spacing: 0.25em;">SELECTED WORK</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: clamp(24px, 3.5vw, 44px); margin-top: clamp(36px, 5vw, 60px);">
+      <div data-reveal="">
+        <div id="work-nordwind" style="display: block; width: 100%; height: clamp(200px, 22vw, 270px); border: 1px solid #242426; background: url('images/work-placeholder.webp') center/cover no-repeat;"></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 12px; margin-top: 18px;">
+          <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.18em;">NORDWIND STORE</span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #8B8B90;">2026</span>
+        </div>
+        <div style="margin-top: 6px; text-align: center; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #6E6E74;">E-COMMERCE — DESIGN &amp; BUILD</div>
+      </div>
+
+      <div data-reveal="">
+        <div id="work-pulse" style="display: block; width: 100%; height: clamp(200px, 22vw, 270px); border: 1px solid #242426; background: url('images/work-placeholder.webp') center/cover no-repeat;"></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 12px; margin-top: 18px;">
+          <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.18em;">PULSE ANALYTICS</span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #8B8B90;">2025</span>
+        </div>
+        <div style="margin-top: 6px; text-align: center; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #6E6E74;">SAAS DASHBOARD — UI/UX</div>
+      </div>
+
+      <div data-reveal="">
+        <div id="work-kiosk" style="display: block; width: 100%; height: clamp(200px, 22vw, 270px); border: 1px solid #242426; background: url('images/work-placeholder.webp') center/cover no-repeat;"></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 12px; margin-top: 18px;">
+          <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.18em;">KIOSK COFFEE</span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #8B8B90;">2025</span>
+        </div>
+        <div style="margin-top: 6px; text-align: center; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #6E6E74;">BRAND IDENTITY — WEBSITE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" style="background: #F2F3F4; color: #16171A; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 56px);">
+    <div data-reveal="" style="display: flex; align-items: baseline; justify-content: center; gap: 22px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">/ 03</span>
+      <h2 style="margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 600; letter-spacing: 0.25em;">HOW I WORK</h2>
+    </div>
+    <div data-reveal="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); margin-top: clamp(36px, 5vw, 60px); border-top: 1px solid #D5D8DA; border-left: 1px solid #D5D8DA;">
+      <div style="border-right: 1px solid #D5D8DA; border-bottom: 1px solid #D5D8DA; padding: clamp(24px, 3vw, 36px); text-align: center;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">01</div>
+        <div style="margin-top: 18px; font-size: 15px; font-weight: 700; letter-spacing: 0.24em;">DISCOVER</div>
+        <p style="margin: 12px auto 0; max-width: 300px; font-size: 14px; line-height: 1.75; color: #565B60;">A short call and hard questions: what the product must do, for whom, and what done looks like.</p>
+      </div>
+      <div style="border-right: 1px solid #D5D8DA; border-bottom: 1px solid #D5D8DA; padding: clamp(24px, 3vw, 36px); text-align: center;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">02</div>
+        <div style="margin-top: 18px; font-size: 15px; font-weight: 700; letter-spacing: 0.24em;">DESIGN</div>
+        <p style="margin: 12px auto 0; max-width: 300px; font-size: 14px; line-height: 1.75; color: #565B60;">Wireframes first, pixels second. You see progress in days, not weeks — and nothing is precious.</p>
+      </div>
+      <div style="border-right: 1px solid #D5D8DA; border-bottom: 1px solid #D5D8DA; padding: clamp(24px, 3vw, 36px); text-align: center;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">03</div>
+        <div style="margin-top: 18px; font-size: 15px; font-weight: 700; letter-spacing: 0.24em;">BUILD</div>
+        <p style="margin: 12px auto 0; max-width: 300px; font-size: 14px; line-height: 1.75; color: #565B60;">The approved design becomes clean, fast front-end code. No translation loss between the two.</p>
+      </div>
+      <div style="border-right: 1px solid #D5D8DA; border-bottom: 1px solid #D5D8DA; padding: clamp(24px, 3vw, 36px); text-align: center;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">04</div>
+        <div style="margin-top: 18px; font-size: 15px; font-weight: 700; letter-spacing: 0.24em;">LAUNCH</div>
+        <p style="margin: 12px auto 0; max-width: 300px; font-size: 14px; line-height: 1.75; color: #565B60;">Ship, measure, refine. I stay around after release — most projects come back for round two.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT ============ -->
+  <section style="background: var(--accent, #E23B3B); color: #FFFFFF; padding: clamp(80px, 10vw, 130px) clamp(20px, 4vw, 56px);">
+    <div data-reveal="" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(28px, 4vw, 44px);">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.35em; color: rgba(255,255,255,0.8);">THE ONLY RULE</span>
+      <h2 style="margin: 0; font-size: clamp(28px, 9vw, 84px); font-weight: 700; letter-spacing: clamp(0.02em, 1.5vw, 0.1em); line-height: 1.18;">GOOD DESIGN IS<br>GOOD BUSINESS<span style="color: #0B0B0C;">.</span></h2>
+      <a class="hv9" href="#contact" style="display: inline-block; border: 1px solid #FFFFFF; padding: 16px 34px; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.35em; color: #FFFFFF; text-decoration: none; transition: background .25s, color .25s;">START A PROJECT</a>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" style="padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <div data-reveal="" style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: #6E6E74;">ANDREW GROM — FREELANCE SINCE 2021</div>
+
+    <div data-reveal="" style="margin-top: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; align-items: center;">
+      <div style="display: flex; align-items: baseline; justify-content: center; gap: 22px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">/ 04</span>
+        <h2 style="margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 600; letter-spacing: 0.25em;">ABOUT</h2>
+      </div>
+      <p style="margin: clamp(28px, 4vw, 40px) auto 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.6; letter-spacing: 0.04em; font-weight: 500; max-width: 560px;">Design that ships beats design that impresses<span style="color: var(--accent, #E23B3B);">.</span></p>
+      <p style="margin: 24px auto 0; font-size: 16px; line-height: 1.8; color: #9A9AA0; max-width: 560px;">I'm Andrew — an independent designer and developer. For five years I've taken products from first sketch to shipped front-end: one person, no hand-offs, no telephone game between design and code.</p>
+      <p style="margin: 16px auto 0; font-size: 16px; line-height: 1.8; color: #9A9AA0; max-width: 560px;">I work remotely with startups and studios worldwide — usually as the only designer in the room, sometimes as the extra pair of hands a team ships faster with.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(32px, 5vw, 72px); margin-top: clamp(32px, 5vw, 52px);">
+        <div>
+          <div style="font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: 0.08em;">09<span style="color: var(--accent, #E23B3B);">+</span></div>
+          <div style="margin-top: 6px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: #6E6E74;">YEARS</div>
+        </div>
+        <div>
+          <div style="font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: 0.08em;">120<span style="color: var(--accent, #E23B3B);">+</span></div>
+          <div style="margin-top: 6px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: #6E6E74;">PROJECTS</div>
+        </div>
+        <div>
+          <div style="font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: 0.08em;">40<span style="color: var(--accent, #E23B3B);">+</span></div>
+          <div style="margin-top: 6px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: #6E6E74;">CLIENTS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" style="background: #F2F3F4; color: #16171A; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 56px);">
+    <div data-reveal="" style="display: flex; align-items: baseline; justify-content: center; gap: 22px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">/ 05</span>
+      <h2 style="margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 600; letter-spacing: 0.25em;">WORD OF MOUTH</h2>
+    </div>
+    <div data-reveal="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: clamp(18px, 2.5vw, 28px); margin-top: clamp(36px, 5vw, 60px);">
+      <div style="background: #FFFFFF; border: 1px solid #DDE0E2; padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 28px; line-height: 1; color: var(--accent, #E23B3B);">“</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #33373B; flex: 1;">Andrew replaced a whole design-and-dev pipeline. Our store shipped in six weeks, exactly as designed.</p>
+        <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #7A7F84;">MARTA K. — FOUNDER, NORDWIND</div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #DDE0E2; padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 28px; line-height: 1; color: var(--accent, #E23B3B);">“</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #33373B; flex: 1;">The rare mix of taste and code. Our dashboard finally looks the way it works.</p>
+        <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #7A7F84;">DANIEL R. — CTO, PULSE ANALYTICS</div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #DDE0E2; padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 28px; line-height: 1; color: var(--accent, #E23B3B);">“</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #33373B; flex: 1;">He said no to half our feature list. Best money we ever spent.</p>
+        <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #7A7F84;">LENA S. — CEO, KIOSK COFFEE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" style="border-top: 1px solid #1C1C1E; padding: clamp(80px, 11vw, 140px) clamp(20px, 4vw, 56px);">
+    <div data-reveal="" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+      <div style="display: flex; align-items: baseline; justify-content: center; gap: 22px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent, #E23B3B); letter-spacing: 0.2em;">/ 06</span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.3em; color: #8B8B90;">HAVE A PROJECT IN MIND?</span>
+      </div>
+      <h2 style="margin: clamp(28px, 4vw, 44px) 0 0; font-size: clamp(32px, 10vw, 92px); font-weight: 700; letter-spacing: clamp(0.02em, 1.5vw, 0.1em); line-height: 1.15;">LET'S WORK<br>TOGETHER<span style="color: var(--accent, #E23B3B);">.</span></h2>
+      <a class="hv10" href="mailto:hello@andrewgrom.design" style="display: inline-block; margin-top: clamp(28px, 4vw, 44px); font-family: 'Space Mono', monospace; font-size: clamp(15px, 2.2vw, 24px); letter-spacing: 0.06em; color: #FFFFFF; text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; text-decoration-color: #3A3A3E; transition: color .25s, text-decoration-color .25s;">hello@andrewgrom.design</a>
+
+      <div style="display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: clamp(48px, 7vw, 80px);">
+        <span style="flex: 0 1 60px; height: 1px; background: #2A2A2C;"></span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.35em; color: #8B8B90;">FOLLOW ME</span>
+        <span style="flex: 0 1 60px; height: 1px; background: #2A2A2C;"></span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px;">
+        <a class="hv11" href="#top" style="border: 1px solid #2A2A2C; padding: 13px 24px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: #C9C9CC; text-decoration: none; transition: all .25s;">DRIBBBLE</a>
+        <a class="hv12" href="#top" style="border: 1px solid #2A2A2C; padding: 13px 24px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: #C9C9CC; text-decoration: none; transition: all .25s;">BEHANCE</a>
+        <a class="hv13" href="#top" style="border: 1px solid #2A2A2C; padding: 13px 24px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: #C9C9CC; text-decoration: none; transition: all .25s;">LINKEDIN</a>
+        <a class="hv14" href="#top" style="border: 1px solid #2A2A2C; padding: 13px 24px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: #C9C9CC; text-decoration: none; transition: all .25s;">INSTAGRAM</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="border-top: 1px solid #1C1C1E; padding: 26px clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 28px; height: 28px; background: #FFFFFF; color: #0B0B0C; display: grid; place-items: center; font-weight: 800; font-size: 14px;">G</span>
+      <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6E6E74;">© 2026 ANDREW GROM</span>
+    </div>
+    <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: #6E6E74;">FUTURE IS COMING<span style="color: var(--accent, #E23B3B);">...</span></span>
+    <a class="hv15" href="#top" style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: #6E6E74; text-decoration: none; transition: color .25s;">BACK TO TOP ↑</a>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
